@@ -1,0 +1,8 @@
+{
+  "appId": "io.openprojectarchive.paperseason",
+  "appName": "Paper Season",
+  "webDir": "dist",
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_paper", "iconColor": "#253650" }
+  }
+}

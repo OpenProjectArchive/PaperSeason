@@ -1,3 +1,14 @@
 __pycache__/
 *.pyc
 _site/
+node_modules/
+dist/
+.mobile-test/
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+ios/App/Pods/
+ios/App/build/
+*.keystore
+*.jks

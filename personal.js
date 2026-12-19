@@ -5,7 +5,7 @@ const model={officialStages:v=>window.PaperSchedule.entries(v).filter(window.Pap
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang=document.documentElement.lang,zone='original',saved=[],pickerQuery='',pickerField='all';
 const bi=(a,b)=>lang==='ko'?a:b,venue=id=>venues.find(c=>c.id===id),scoped=ids=>Array.isArray(ids)?ids.filter(id=>venue(id)):[];
-try{saved=scoped(JSON.parse(localStorage.getItem('paper-season-stars')||'[]'));}catch{}
+try{saved=scoped(JSON.parse((window.PaperSeasonStorage||localStorage).getItem('paper-season-stars')||'[]'));}catch{}
 function field(c){return (window.PAPER_FIELDS[c.field]||[c.field,c.field])[lang==='ko'?0:1];}
 function stageName(id,c){if(id==='paper_update'&&venue(c?.venue)?.name==='SfN')return bi('초록 수정 마감','Abstract update deadline');if(id==='conference'&&venue(c?.venue)?.kind==='workshop')return bi('워크숍 개최','Workshop');return lang==='ko'?(stages[id]?.label||id):(window.PAPER_STAGE_EN[id]||id);}
 function officialDate(r){return window.PaperTime.format(r,{lang,zone});}

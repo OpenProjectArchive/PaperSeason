@@ -1,0 +1,33 @@
+{
+  "name": "paperseason",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node mobile/build.mjs",
+    "preview": "node mobile/serve.mjs",
+    "sync": "npm run build && node mobile/cap.mjs sync",
+    "android": "node mobile/cap.mjs open android",
+    "ios": "node mobile/cap.mjs open ios",
+    "test": "node --test scripts/test_*.cjs mobile/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/browser": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/preferences": "^9.0.0",
+    "@capacitor/share": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.27.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
